@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel de Tarefas Vue</title>
+
+  <script src="https://unpkg.com/vue@3"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .riscado {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app">
+    <h1>{{ mensagem }}</h1>
+
+    <ul>
+      <li v-for="tarefa in tarefas" :key="tarefa.id"
+          :class="{ riscado: tarefa.concluida }">
+
+        <span v-if="tarefa.concluida">✅</span>
+        <span v-else>⬜</span>
+
+        {{ tarefa.nome }}
+      </li>
+    </ul>
+
+  </div>
+
+  <script>
+    const app = Vue.createApp({
+      data() {
+        return {
+          mensagem: "Painel de Tarefas",
+
+          tarefas: [
+            { id: 1, nome: "Estudar Vue.js", concluida: true },
+            { id: 2, nome: "Fazer exercício prático", concluida: false },
+            { id: 3, nome: "Criar projeto no CodePen", concluida: false },
+            { id: 4, nome: "Revisar conteúdo", concluida: true }
+          ]
+        }
+      }
+    });
+
+    app.mount('#app');
+  </script>
+
+</body>
+</html>
